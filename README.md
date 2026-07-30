@@ -113,6 +113,7 @@ Behavior worth knowing:
 - `--dry-run` deliberately does not touch the ledger, so the next real run still sees everything you previewed.
 - The ledger keeps the most recent 5,000 URLs. A story that falls out of that window and resurfaces is treated as new, which is the correct answer at that distance.
 - An empty briefing is a valid answer. A quiet week prints nothing and posts nothing to the sheet.
+- **The Slack digest is capped to fit one message.** Past 4,000 characters Slack splits a post in two, mid sentence, and returns only the second half's timestamp. The digest drops its lowest ranked findings to stay under that and says how many it dropped. The sheet always gets all of them.
 - No state lives in the cloud. Delete `.state/` and the next run starts from a default 7 day window.
 
 ## Run it on a schedule
