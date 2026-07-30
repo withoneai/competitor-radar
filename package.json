@@ -1,0 +1,28 @@
+{
+  "name": "competitor-radar",
+  "version": "1.0.0",
+  "description": "A competitive intelligence radar: Exa sweeps the open web for what your competitors did since the last run, Claude turns the hits into a briefing, and it lands in a Google Sheet and Slack. Built on One.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "tsx src/setup.ts",
+    "start": "tsx src/index.ts",
+    "check": "tsx src/check.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@withone/sdk": "^0.0.4",
+    "dotenv": "^16.4.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}
