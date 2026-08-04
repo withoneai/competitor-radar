@@ -2,16 +2,18 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { One } from "@withone/sdk";
 
-function required(name: string): string {
+export function required(name: string): string {
   const value = process.env[name];
   if (!value) {
     console.error(`Missing ${name}. Copy .env.example to .env and fill it in.`);
+    console.error("Or run `npm start -- --demo` to see a recorded run with no keys.");
     process.exit(1);
   }
   return value;
 }
 
-// Built on first use so that --demo and --dry-run need no keys at all.
+// Built on first use so that --demo needs no keys at all. --dry-run still runs the
+// real sweep (Exa + Claude) and only skips the writes, so it needs the keys.
 let client: One | undefined;
 export function oneClient(): One {
   client ??= new One(required("ONE_SECRET"));

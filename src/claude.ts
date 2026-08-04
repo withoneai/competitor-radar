@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
-import { CLAUDE_MODEL } from "./config.js";
+import { CLAUDE_MODEL, required } from "./config.js";
 
 const client = new Anthropic();
 
@@ -15,6 +15,11 @@ export async function ask<T extends z.ZodType>(
   schema: T,
   maxTokens: number,
 ): Promise<z.infer<T>> {
+  // The Anthropic SDK reads ANTHROPIC_API_KEY itself, and without it fails at request
+  // time with an auth error that names no variable. Check first so a missing key reads
+  // the same as a missing ONE_SECRET.
+  required("ANTHROPIC_API_KEY");
+
   const response = await client.messages.parse({
     model: CLAUDE_MODEL,
     max_tokens: maxTokens,
